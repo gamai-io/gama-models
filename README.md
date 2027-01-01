@@ -40,6 +40,10 @@ Related prototypes: [`gkc_ahf/`](gkc_ahf/) — GKC-CEGIS (GAMA-L executable know
 
 Training script: [`models/sft_2p4b_admin.py`](models/sft_2p4b_admin.py) (from LUMI runs; see model cards for full recipes).
 
+## Links
+- Zenodo DOI: https://doi.org/10.5281/zenodo.25869266
+- dev.to article: https://dev.to/renatoschustdot/gama-models-v1-from-scratch-bosnian-24b9b-llms-925-deterministic-tool-use-and-llm-written-38l6
+
 ## Honest caveats
 
 - All numbers are on our **internal** benchmarks (held-out 360 rubric; 200-task deterministic benchmark; 17,994-record retrieval test), not third-party leaderboards.
