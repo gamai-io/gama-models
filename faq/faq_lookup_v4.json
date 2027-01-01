@@ -1,0 +1,455 @@
+{
+ "n": 70,
+ "ok": 66,
+ "pct": 94.3,
+ "pages": 72902,
+ "clean_leads": 17990,
+ "fails": [
+  {
+   "q": "Šta je Formula 1?",
+   "key": "formula 1",
+   "ok": false,
+   "ans_preview": "mini|280px|Slika Mercedes Benz W196 sa kojim je Juan Manuel Fangio osvojio titule 1954. i 1955. godine. mini|280px|Bolidi Formule 1 na stazi"
+  },
+  {
+   "q": "Objasni ukratko šta je Beta-heliks.",
+   "key": "beta-heliks",
+   "ok": false,
+   "ans_preview": "Beta-heliks je tandemski ponavljajuća  proteinska struktura formirana povezivanjem paralelnih beta lanaca u heliksnom obrascuu s bilo koje d"
+  },
+  {
+   "q": "Objasni ukratko šta je Riton.",
+   "key": "riton",
+   "ok": false,
+   "ans_preview": "mini|desno|Migracije u Evropi u doba neolita mini|200px|Keramička kultna posuda (riton) sa četiri (životinjske) noge koja se koristila u Dan"
+  },
+  {
+   "q": "Ukratko objasni pojam SMILES.",
+   "key": "smiles",
+   "ok": false,
+   "ans_preview": "thumb|desno|300px|Generiranje SMILES-a: Razbijanje prstena, zatim se bilježe grane spojene sa glavnim lancem. SMILES (skr. od engl. simplifi"
+  }
+ ],
+ "details": [
+  {
+   "q": "Šta znaš o Moodle?",
+   "key": "moodle",
+   "ok": true,
+   "ans_preview": "Moodle (Learning Management System - LMS) je besplatan, Open Source softver paket dizajniran u skladu sa pedagoškim prinicipima i cilj mu je"
+  },
+  {
+   "q": "Objasni ukratko šta je NGC 3424.",
+   "key": "ngc 3424",
+   "ok": true,
+   "ans_preview": "NGC 3424 (također poznat kao IRAS 10489+3309, MCG 6-24-25, PGC 32584 i UGC 5972) je prečkasta spiralna galaksija koja je udaljena oko 68 mil"
+  },
+  {
+   "q": "Šta znaš o Beta-alanin?",
+   "key": "beta-alanin",
+   "ok": true,
+   "ans_preview": "β-Alanin ili beta-alanin je prirodna beta aminokiselina, aminokiselina u kojoj je amino grupa na β-položaju iz karboksilatne grupe (tj. udal"
+  },
+  {
+   "q": "Šta znaš o NGC 6138?",
+   "key": "ngc 6138",
+   "ok": true,
+   "ans_preview": "NGC 6138 (također poznat kao MCG 7-36-5, NGC 6363, PGC 60164 i UGC 10827) je eliptična galaksija koja je udaljena oko 410 miliona sg od Zeml"
+  },
+  {
+   "q": "Objasni ukratko šta je Grb Grčke.",
+   "key": "grb grcke",
+   "ok": true,
+   "ans_preview": "Grb Grčke sastoji se od štita svjetloplave boje i bijelog jednakokrakog krsta na sredini čiji krakovi sežu do ivica štita. Štit je u potpuno"
+  },
+  {
+   "q": "Objasni ukratko šta je Sindrom delecije 5q.",
+   "key": "sindrom delecije 5q",
+   "ok": true,
+   "ans_preview": "Sindrom delecije 5q je stečeni, hematološki poremećaj karakteriziran gubitkom dijela dugog kraka (q), pruga 5q33.1) ljudskog hromosoma 5 u m"
+  },
+  {
+   "q": "Šta je Mala izdaja?",
+   "key": "mala izdaja",
+   "ok": true,
+   "ans_preview": "Mala izdaja ili sitna izdaja bio je prekršaj prema pravu u Engleskoj kojem je osoba ubila ili na drugi način prekršila autoritet društveno n"
+  },
+  {
+   "q": "Šta znaš o NGC 2028?",
+   "key": "ngc 2028",
+   "ok": true,
+   "ans_preview": "NGC 2028 (također poznat kao ESO 56-SC152) je otvoreno zvjezdano jato i nalazi se u sazviježđu Sto. Prvo otkriće je napravio John Frederick "
+  },
+  {
+   "q": "Ukratko objasni pojam Potpredsjednik Azerbejdžana.",
+   "key": "potpredsjednik azerbejdzana",
+   "ok": true,
+   "ans_preview": "Potpredsjednik Azerbejdžana je drugi po visini ustavni ured u Azerbejdžanu, nakon predsjednika. Prva i trenutna potpredsjednica je prva dama"
+  },
+  {
+   "q": "Šta znaš o Donja Presjenica?",
+   "key": "donja presjenica",
+   "ok": true,
+   "ans_preview": "Donja Presjenica (Trnovo, Federacija Bosne i Hercegovine), naselje u općini Trnovo (Federacija Bosne i Hercegovine) Donja Presjenica (Trnovo"
+  },
+  {
+   "q": "Objasni ukratko šta je IC 583.",
+   "key": "ic 583",
+   "ok": true,
+   "ans_preview": "IC 583 (također poznat kao MCG 3-26-12, PGC 28844 i UGC 5363) je galaksija koja je udaljena oko 363 miliona sg od Zemlje i nalazi se u sazvi"
+  },
+  {
+   "q": "Šta je Manor MRT05?",
+   "key": "manor mrt05",
+   "ok": true,
+   "ans_preview": "Manor MRT05 je Formula 1 automobil dizajniran za Manor Racing za takmičenje u Formuli 1. 2016. godine. Vozili su ga Pascal Wehrlein, Rio Har"
+  },
+  {
+   "q": "Objasni ukratko šta je IC 3109.",
+   "key": "ic 3109",
+   "ok": true,
+   "ans_preview": "IC 3109 (također poznat kao MCG 2-31-81 i PGC 39451) je spiralna galaksija koja je udaljena oko 592 miliona sg od Zemlje i nalazi se u sazvi"
+  },
+  {
+   "q": "Ukratko objasni pojam Jan van Eyck.",
+   "key": "jan van eyck",
+   "ok": true,
+   "ans_preview": "Jan van Eyck ili Johannes de Eyck (rođen prije ili oko 1395 - umro 9. Jula 1441. godine) bio je flamanski slikar aktivan u gradu Bruggesu i "
+  },
+  {
+   "q": "Šta je Formula 1?",
+   "key": "formula 1",
+   "ok": false,
+   "ans_preview": "mini|280px|Slika Mercedes Benz W196 sa kojim je Juan Manuel Fangio osvojio titule 1954. i 1955. godine. mini|280px|Bolidi Formule 1 na stazi"
+  },
+  {
+   "q": "Šta je IC 5262-2?",
+   "key": "ic 5262-2",
+   "ok": true,
+   "ans_preview": "IC 5262-2 (također poznat kao MCG -6-50-10 i PGC 70010) je spiralna galaksija koja je udaljena oko 402 miliona sg od Zemlje i nalazi se u sa"
+  },
+  {
+   "q": "Objasni ukratko šta je Beta-heliks.",
+   "key": "beta-heliks",
+   "ok": false,
+   "ans_preview": "Beta-heliks je tandemski ponavljajuća  proteinska struktura formirana povezivanjem paralelnih beta lanaca u heliksnom obrascuu s bilo koje d"
+  },
+  {
+   "q": "Šta je NGC 2367?",
+   "key": "ngc 2367",
+   "ok": true,
+   "ans_preview": "NGC 2367 (također poznat kao ESO 559-SC5) je otvoreno zvjezdano jato i nalazi se u sazviježđu Veliki pas. Prvo otkriće je napravio John Fred"
+  },
+  {
+   "q": "Ukratko objasni pojam NGC 4754.",
+   "key": "ngc 4754",
+   "ok": true,
+   "ans_preview": "NGC 4754 (također poznat kao MCG 2-33-30, PGC 43656 i UGC 8010) je prečkasta spiralna galaksija koja je udaljena oko 62 miliona sg od Zemlje"
+  },
+  {
+   "q": "Objasni ukratko šta je Fiksacijski indeks.",
+   "key": "fiksacijski indeks",
+   "ok": true,
+   "ans_preview": "Fiksacijski indeks ( F ST ) jest mjera populacijske diferencijacije zbog njene genetičke strukture. Obično se procjenjuje na osnovu podataka"
+  },
+  {
+   "q": "Šta znaš o NGC 3594?",
+   "key": "ngc 3594",
+   "ok": true,
+   "ans_preview": "NGC 3594 (također poznat kao MCG 9-19-22, PGC 34374 i UGC 6286) je prečkasta spiralna galaksija koja je udaljena oko 288 miliona sg od Zemlj"
+  },
+  {
+   "q": "Šta je NGC 5792?",
+   "key": "ngc 5792",
+   "ok": true,
+   "ans_preview": "NGC 5792 (također poznat kao IRAS 14557-0053, MCG 0-38-12, PGC 53499 i UGC 9631) je prečkasta spiralna galaksija koja je udaljena oko 88 mil"
+  },
+  {
+   "q": "Šta je IC 278?",
+   "key": "ic 278",
+   "ok": true,
+   "ans_preview": "IC 278 (također poznat kao MCG 6-7-32, PGC 11414 i UGC 2481) je eliptična galaksija koja je udaljena oko 226 miliona sg od Zemlje i nalazi s"
+  },
+  {
+   "q": "Objasni ukratko šta je NGC 6134.",
+   "key": "ngc 6134",
+   "ok": true,
+   "ans_preview": "NGC 6134 (također poznat kao ESO 226-SC9) je otvoreno zvjezdano jato i nalazi se u sazviježđu Ravnalo. Prvo otkriće je napravio James Dunlop"
+  },
+  {
+   "q": "Šta znaš o ERICH5?",
+   "key": "erich5",
+   "ok": true,
+   "ans_preview": "Glutamatom bogati protein 5 je protein koji je kod ljudi kodiran genom ERICH5, znan i kao otvoreni okvir čitanja 47 hromosoma 8 (C8orf47). A"
+  },
+  {
+   "q": "Šta je Grčevje?",
+   "key": "grcevje",
+   "ok": true,
+   "ans_preview": "Slovenija: Dolenje Grčevje, naselje u gradskoj općini Novo Mesto, regija Jugoistočna Slovenija Gorenje Grčevje, naselje u gradskoj općini No"
+  },
+  {
+   "q": "Objasni ukratko šta je Riton.",
+   "key": "riton",
+   "ok": false,
+   "ans_preview": "mini|desno|Migracije u Evropi u doba neolita mini|200px|Keramička kultna posuda (riton) sa četiri (životinjske) noge koja se koristila u Dan"
+  },
+  {
+   "q": "Šta znaš o Pribnowljeva kutija?",
+   "key": "pribnowljeva kutija",
+   "ok": true,
+   "ans_preview": "Pribnowljeva kutija (također poznata kao Pribnow-Schallerova kutija) je sekvenca TATAAT od šest nukleotida (timin, adenin, timin, itd.) koji"
+  },
+  {
+   "q": "Objasni ukratko šta je Stjepan Polje.",
+   "key": "stjepan polje",
+   "ok": true,
+   "ans_preview": "Geografija Stjepan Polje se nalazi na oko 11 km površine Trebave i sprečanske aluvijalne ravni, sa nadmorskom visinom od oko 200-500 metara."
+  },
+  {
+   "q": "Šta znaš o NGC 1075?",
+   "key": "ngc 1075",
+   "ok": true,
+   "ans_preview": "NGC 1075 (također poznat kao IRAS 02412-1624, MCG -3-8-2 i PGC 10320) je prečkasta spiralna galaksija koja je udaljena oko 360 miliona sg od"
+  },
+  {
+   "q": "Šta je Potocki–Lupskijev sindrom?",
+   "key": "potocki-lupskijev sindrom",
+   "ok": true,
+   "ans_preview": "Potocki–Lupskijev sindrom, znan i kao sindrom mikroduplikacije 17p11.2 ili trisomija 17p11.2 ili sindrom duplikacije 17p11.2, je sindrom sus"
+  },
+  {
+   "q": "Objasni ukratko šta je NLRC3.",
+   "key": "nlrc3",
+   "ok": true,
+   "ans_preview": "NLRC3, skraćeno od NOD-liki receptor porodice CARD domena sa proteinom 3, je unurarćelijski protein koji ima ulogu u imunskom sistemu. To je"
+  },
+  {
+   "q": "Šta je Osteoporoza?",
+   "key": "osteoporoza",
+   "ok": true,
+   "ans_preview": "Osteoporoza je poremećaj gubitka koštane mase, a tipičan je za žene u postmenopauzi, te može uzrokovati frakture. Do bolesti dolazi kada ost"
+  },
+  {
+   "q": "Objasni ukratko šta je Moj brat Aleksa.",
+   "key": "moj brat aleksa",
+   "ok": true,
+   "ans_preview": "Moj brat Aleksa romantizirana je biografija jednog od najvećih bosanskohercegovačkih pjesnika Alekse Šantića. Priča je to o velikom vizionar"
+  },
+  {
+   "q": "Objasni ukratko šta je NGC 3885.",
+   "key": "ngc 3885",
+   "ok": true,
+   "ans_preview": "NGC 3885 (također poznat kao ESO 440-7, IRAS 11442-2738, MCG -5-28-6 i PGC 36737) je prečkasta spiralna galaksija koja je udaljena oko 90 mi"
+  },
+  {
+   "q": "Šta je Monsunska klima?",
+   "key": "monsunska klima",
+   "ok": true,
+   "ans_preview": "Monsunska ili tropska monsunska klima je prijelazni tip između prašumske i savanske klime. Karakteriše je izrazito jaka sezonska raspodjela "
+  },
+  {
+   "q": "Šta znaš o Duraković?",
+   "key": "durakovic",
+   "ok": true,
+   "ans_preview": "Enes Duraković (r. 1947), bosanskohercegovački književni historičar, esejist, književni kritičar i antologičar Esad Duraković (r. 1948), bos"
+  },
+  {
+   "q": "Objasni ukratko šta je CAAX.",
+   "key": "caax",
+   "ok": true,
+   "ans_preview": "CAAX boksni protein 1 je protein koji je kod ljudi kodiran genom FAM127A. Aminokiselinska sekvenca Dužina polipeptidnog lanca je 113 aminoki"
+  },
+  {
+   "q": "Šta znaš o Bizantijski kalendar?",
+   "key": "bizantijski kalendar",
+   "ok": true,
+   "ans_preview": "Bizantijski kalendar (poznat i kao era od stvaranja svijeta ili lat. Anno Mundi) bio je sistem računanja vremena u Bizantijskom Carstvu i u "
+  },
+  {
+   "q": "Objasni ukratko šta je IC 3404.",
+   "key": "ic 3404",
+   "ok": true,
+   "ans_preview": "IC 3404 je nepostojeći astronomski objekat naveden u Novom općem katalogu koji je opisan da se nalazi u sazviježđu Djevica. Ovaj objekat je "
+  },
+  {
+   "q": "Ukratko objasni pojam Radiotelevizijski odašiljač Vlašić.",
+   "key": "radiotelevizijski odasiljac vlasic",
+   "ok": true,
+   "ans_preview": "Radiotelevizijski odašiljač Vlašić je radijski i televizijski odašiljač smješten na planini Vlašiću u središnjem dijelu Bosne i Hercegovine,"
+  },
+  {
+   "q": "Ukratko objasni pojam IC 5106.",
+   "key": "ic 5106",
+   "ok": true,
+   "ans_preview": "IC 5106 (također poznat kao ESO 75-9 i PGC 66824) je eliptična galaksija koja je udaljena oko 177 miliona sg od Zemlje i nalazi se u sazvije"
+  },
+  {
+   "q": "Šta znaš o NGC 6154?",
+   "key": "ngc 6154",
+   "ok": true,
+   "ans_preview": "NGC 6154 (također poznat kao MCG 8-30-12, PGC 58095 i UGC 10382) je prečkasta spiralna galaksija koja je udaljena oko 276 miliona sg od Zeml"
+  },
+  {
+   "q": "Šta znaš o Dubljani?",
+   "key": "dubljani",
+   "ok": true,
+   "ans_preview": "Dubljani su naseljeno mjesto u gradu Trebinju, Bosna i Hercegovina. U srednjem vijeku Dubljani pripadaju župi Popovo. Marta 1422. godine Sti"
+  },
+  {
+   "q": "Objasni ukratko šta je Hipohondrogeneza.",
+   "key": "hipohondrogeneza",
+   "ok": true,
+   "ans_preview": "Hipohondrogeneza je ozbiljan genetički poremećaj koji uzrokuje malformacije rasta kostiju. Stanje se karakteriše kratkim tijelom i udovima i"
+  },
+  {
+   "q": "Ukratko objasni pojam OZNA.",
+   "key": "ozna",
+   "ok": true,
+   "ans_preview": "OZNA (Odjeljenje za Zaštitu NAroda), obavještajna služba SFR Jugoslavije OZNA je osnovana 13. maja 1944 u Drvaru. Pod vodstvom Aleksandra Ra"
+  },
+  {
+   "q": "Objasni ukratko šta je IC 4670.",
+   "key": "ic 4670",
+   "ok": true,
+   "ans_preview": "Literatura Vanjski linkovi IC 4670 IC 4670 na Aladin pregledaču IC katalog Interaktivni NGC Online Katalog Astronomska baza podataka SIMBAD "
+  },
+  {
+   "q": "Šta je NGC 3114?",
+   "key": "ngc 3114",
+   "ok": true,
+   "ans_preview": "NGC 3114 (također poznat kao ESO 127-SC2) je otvoreno zvjezdano jato i nalazi se u sazviježđu Kobilica. Prvo otkriće je napravio James Dunlo"
+  },
+  {
+   "q": "Ukratko objasni pojam Čemaluševa džamija.",
+   "key": "cemaluseva dzamija",
+   "ok": true,
+   "ans_preview": "Čemaluševa džamija ( ), poznata još i kao džamija Havadže Kemaludina, bila je džamija koja se nalazila između ulice Ferhadija i ulice Maršal"
+  },
+  {
+   "q": "Šta znaš o IC 2938-3?",
+   "key": "ic 2938-3",
+   "ok": true,
+   "ans_preview": "IC 2938-3 je kompaktna galaksija koja je udaljena oko 1104377760,0 sg od Zemlje i nalazi se u sazviježđu Lav. Najveći prečnik je 0,20 (64 hi"
+  },
+  {
+   "q": "Šta znaš o Sedam sekretara SKOJ-a?",
+   "key": "sedam sekretara skoj-a",
+   "ok": true,
+   "ans_preview": "Sedam sekretara SKOJ-a naziv je za sedmoricu jugoslavenskih komunista koji su između 1920. i 1930. godine bili sekretari, odnosno vodili Sav"
+  },
+  {
+   "q": "Objasni ukratko šta je Panzer 58.",
+   "key": "panzer 58",
+   "ok": true,
+   "ans_preview": "Panzer 58 je švicarski srednji tenk koji se proizvodio od 1957. do 1961. godine. Proizvedeno je samo 12 komada koji su kasnije konvetovani u"
+  },
+  {
+   "q": "Šta je Mitrovići?",
+   "key": "mitrovici",
+   "ok": true,
+   "ans_preview": "Mitrovići (Stanari), naselje u općini Stanari Mitrovići (Zavidovići), naselje u općini Zavidovići Mitrovići (Golubovci), naselje u gradskoj "
+  },
+  {
+   "q": "Ukratko objasni pojam Elementarna algebra.",
+   "key": "elementarna algebra",
+   "ok": true,
+   "ans_preview": "Elementarna algebra je osnovna algebra koju izučavaju učenici sa malo ili nimalo formalnog znanja iz oblasti matematike, osim aritmetike. Do"
+  },
+  {
+   "q": "Šta je NGC 6984?",
+   "key": "ngc 6984",
+   "ok": true,
+   "ans_preview": "NGC 6984 (također poznat kao ESO 235-20, IRAS 20543-5203 i PGC 65798) je prečkasta spiralna galaksija koja je udaljena oko 215 miliona sg od"
+  },
+  {
+   "q": "Ukratko objasni pojam Župan.",
+   "key": "zupan",
+   "ok": true,
+   "ans_preview": "U historiji srednjovjekovne Bosne župan je titula glavnog administrativnog predstavnika u župama. Uzima se da je župan ubirao prihode za sen"
+  },
+  {
+   "q": "Ukratko objasni pojam NGC 5469.",
+   "key": "ngc 5469",
+   "ok": true,
+   "ans_preview": "NGC 5469 (također poznat kao PGC 50740) je spiralna galaksija koja je udaljena oko 332 miliona sg od Zemlje i nalazi se u sazviježđu Volar. "
+  },
+  {
+   "q": "Objasni ukratko šta je Nezavisna Država Hrvatska.",
+   "key": "nezavisna drzava hrvatska",
+   "ok": true,
+   "ans_preview": "Nezavisna Država Hrvatska (NDH) bila je samoproglašena i djelomično priznata fašistička marionetska država Trećeg rajha i Kraljevine Italije"
+  },
+  {
+   "q": "Ukratko objasni pojam Autonomija sintakse.",
+   "key": "autonomija sintakse",
+   "ok": true,
+   "ans_preview": "U lingvistici, autonomija sintakse jest pretpostavka da je sintaksa proizvoljna i samostalna u odnosu na značenje, semantiku, pragmatiku, fu"
+  },
+  {
+   "q": "Ukratko objasni pojam Slatinik.",
+   "key": "slatinik",
+   "ok": true,
+   "ans_preview": "Hrvatska: Slatinik Drenjski, naselje u općini Drenje, Osječko-baranjska županija Donji Slatinik, naselje u općini Podcrkavlje, Brodsko-posav"
+  },
+  {
+   "q": "Šta znaš o NGC 1019?",
+   "key": "ngc 1019",
+   "ok": true,
+   "ans_preview": "NGC 1019 (također poznat kao MCG 0-7-68, PGC 10006 i UGC 2132) je prečkasta spiralna galaksija koja je udaljena oko 335 miliona sg od Zemlje"
+  },
+  {
+   "q": "Ukratko objasni pojam Gamma Geminorum.",
+   "key": "gamma geminorum",
+   "ok": true,
+   "ans_preview": "Gamma Geminorum (γ Gem, γ Geminorum) je zvijezda u sazviježđu Blizanci.Prividni sjaj iznosi 1.915 a udaljena je 109 sg od Sunca. Gamma Gemin"
+  },
+  {
+   "q": "Šta je IC 991?",
+   "key": "ic 991",
+   "ok": true,
+   "ans_preview": "IC 991 (također poznat kao IRAS 14151-1338, MCG -2-36-19 i PGC 51059) je spiralna galaksija koja je udaljena oko 214 miliona sg od Zemlje i "
+  },
+  {
+   "q": "Šta je Kolaboracionizam?",
+   "key": "kolaboracionizam",
+   "ok": true,
+   "ans_preview": "Prema Stanleyu Hoffmannu, po načinu prihvatanja, kolaboracionizam se može podijeliti na: prisilni i dobrovoljni (pokušaj iskorištavanja novo"
+  },
+  {
+   "q": "Šta je Primatologija?",
+   "key": "primatologija",
+   "ok": true,
+   "ans_preview": "Primatologija proučava primate, time predstavljajući prilično raznovrsnu disciplinu; primatolozi se mogu naći na odsjecima za biologiju, ant"
+  },
+  {
+   "q": "Ukratko objasni pojam SMILES.",
+   "key": "smiles",
+   "ok": false,
+   "ans_preview": "thumb|desno|300px|Generiranje SMILES-a: Razbijanje prstena, zatim se bilježe grane spojene sa glavnim lancem. SMILES (skr. od engl. simplifi"
+  },
+  {
+   "q": "Šta je Nabd?",
+   "key": "nabd",
+   "ok": true,
+   "ans_preview": "Nabd je arapska novinska kompanija, osnovana 2012, sa sjedištem u Dubaiju i uredima u UAE, Kuvajtu, Saudijskoj Arabiji, Egiptu i Jordanu. Na"
+  },
+  {
+   "q": "Ukratko objasni pojam NGC 4613.",
+   "key": "ngc 4613",
+   "ok": true,
+   "ans_preview": "NGC 4613 (također poznat kao MCG 4-30-11 i PGC 42570) je spiralna galaksija koja je udaljena oko 228 miliona sg od Zemlje i nalazi se u sazv"
+  },
+  {
+   "q": "Ukratko objasni pojam Boeing 757.",
+   "key": "boeing 757",
+   "ok": true,
+   "ans_preview": "Boeing 757 je uskotrupni dvomotorni putnički avion za srednje i duge linije. Prvobitno je razvijan kako bi zamijenio Boeing 727 iako je veće"
+  },
+  {
+   "q": "Šta je IC 4743?",
+   "key": "ic 4743",
+   "ok": true,
+   "ans_preview": "IC 4743 (također poznat kao ESO 140-37 i PGC 62262) je spiralna galaksija koja je udaljena oko 223 miliona sg od Zemlje i nalazi se u sazvij"
+  }
+ ]
+}

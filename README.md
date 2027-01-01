@@ -9,6 +9,7 @@ Models, datasets, evaluations and research artefacts from the GAMA project (Bosn
 | [`BH-Language-AI/gama-2p4b-tools-det4`](https://huggingface.co/BH-Language-AI/gama-2p4b-tools-det4) | 2.41B from-scratch `bs_llm`, tool specialist | **185/200 = 92.5% exact** (valid 193/200 = 96.5%) on 200 deterministic tasks with verified tool-loop (6 tools: pdv17, date_add, convert, percent, strip_diacritics, json_check); general held-out 186/360 = 51.7/50.9 |
 | [`BH-Language-AI/gama-2p4b-general-v18kn`](https://huggingface.co/BH-Language-AI/gama-2p4b-general-v18kn) | 2.41B from-scratch `bs_llm`, general chat+knowledge | **193/360 = 53.6 micro / 54.0 macro** on our held-out 360 rubric (best 2.4B); FACT 8.6%, TOOL 55%, REFUSE 97.1% |
 | [`BH-Language-AI/gama-9b-chat-cont`](https://huggingface.co/BH-Language-AI/gama-9b-chat-cont) | 9.0B from-scratch `bs_llm` (136 layers) | **222/360 = 61.7 micro / 63.1 macro** — best general from-scratch 9B (LIST 38.3, IDENT 75.0, REFUSE 100, DIACR 79.2, COPY 91.7, TOOL 40, BIZ 75, FACT 5.7) |
+| [`BH-Language-AI/gama-9b-tools-det1`](https://huggingface.co/BH-Language-AI/gama-9b-tools-det1) | 9.0B from-scratch `bs_llm`, tool specialist | **200/200 = 100.0% valid & exact** on the 200 deterministic tasks (6/6 families perfect); general held-out 218/360 = 60.6/60.6 |
 
 All are custom architectures: load with `trust_remote_code=True` (config + `modeling_bs_llm.py` + `configuration_bs_llm.py` are inside each repo). Max context 1024, vocab 65,536, RoPE, bf16. Weights are `pytorch_model.bin` (state_dict); no GGUF yet.
 
@@ -43,6 +44,10 @@ Training script: [`models/sft_2p4b_admin.py`](models/sft_2p4b_admin.py) (from LU
 ## Links
 - Zenodo DOI: https://doi.org/10.5281/zenodo.25869266
 - dev.to article: https://dev.to/renatoschustdot/gama-models-v1-from-scratch-bosnian-24b9b-llms-925-deterministic-tool-use-and-llm-written-38l6
+
+## Zero-GPU FAQ/gazetteer lookup baseline (P1)
+
+A pure lexical gazetteer over the 72,902 Bosnian Wikipedia pages (rightmost-longest title match in the question + first paragraph, no model, no embeddings; 3.7 s total on CPU including loading) answers **66/70 = 94.3%** of our FACT-70 rubric (same checker as the LLM evals). The 4 remaining items are eval quirks: their gold/src is a later paragraph, not the article lead (e.g. `Formula 1`, `Riton`). Script + result: [`faq/`](faq/) (`faq_v4_eval.py`, `faq_lookup_v4.json`). Implication: for questions naming a Wikipedia entity, retrieval beats weight knowledge at zero GPU cost — use RAG/FAQ for facts and save SFT/CPT budget for reasoning/tool skill.
 
 ## Honest caveats
 
