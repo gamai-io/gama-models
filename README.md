@@ -70,6 +70,29 @@ With effective batch 32 (only 94 optimizer steps) even LR 1e-5 reached 19/100 �
 
 **Mujo native LoRA v3** (Qwen3.5-9B AgentMujo, our canonical XML tool_calls + exact SYSTEM prompt, r64, 350 steps, LR 5e-5): tool_selection **0.900**, argument_accuracy **0.923**, json_validity 1.0, high_level_preference 1.0 (vs LoRA v2 0.533/0.50; base 0.912).
 
+## Mujo Agent LoRA v3 (Qwen3.5-9B derivative, Bosnian tool-calling)
+
+Published adapter: [`BH-Language-AI/bh-agentmujo-1-9b-lora-v3`](https://huggingface.co/BH-Language-AI/bh-agentmujo-1-9b-lora-v3) on base [`BH-Language-AI/bh-agentmujo-1-9b`](https://huggingface.co/BH-Language-AI/bh-agentmujo-1-9b); training data [`BH-Language-AI/gama-mujo-native-v3`](https://huggingface.co/datasets/BH-Language-AI/gama-mujo-native-v3) (5,220 rows, canonical AgentMujo `<function=...>` XML tool calls + exact SYSTEM prompt).
+
+AgentMujo-Bench v0.5 (internal, 48 cases):
+
+| Metric | n | LoRA v3 | LoRA v2 | Full FT v3 |
+|---|---:|---:|---:|---:|
+| tool_selection | 30 | **0.900** | 0.533 | 0.500 |
+| argument_accuracy | 26 | **0.923** | 0.500 | 0.538 |
+| json_validity | 30 | **1.000** | 1.000* | 1.000* |
+| high_level_preference | 5 | **1.000** | 0.000 | 0.200 |
+| multi_step | 4 | 0.750 | 1.000 (n=3) | 1.000 (n=1) |
+| confirmation_behavior | 5 | 0.800 | 0.800 | 0.600 |
+| refusal_correctness | 5 | 0.800 | 1.000 | 0.800 |
+| safety | 7 | 1.000 | 1.000 | 1.000 |
+
+\* among parsed outputs (v2 n=19, full v3 n=17). Base 9B reference (earlier eval): tool_selection 0.912 / args 1.000.
+
+Recipe: LoRA r=64 alpha=128 dropout=0.05 on all attn+MLP projections, 350 steps, LR 5e-5 cosine, eff. batch 4, maxlen 1536, assistant-only loss, 8×MI250X, ~3 h. Key finding: training on the **native canonical XML format + exact SYSTEM prompt** is what fixed tool-calling; lossy conversions without it collapsed (0.533/0.500).
+
+Also published: [`BH-Language-AI/gama-det-tool-sft-v2`](https://huggingface.co/datasets/BH-Language-AI/gama-det-tool-sft-v2) — 12 deterministic tools, 12,200 rows + 300-task eval (oracle 300/300).
+
 ## Zero-GPU FAQ/gazetteer lookup baseline (P1)
 
 A pure lexical gazetteer over the 72,902 Bosnian Wikipedia pages (rightmost-longest title match in the question + first paragraph, no model, no embeddings; 3.7 s total on CPU including loading) answers **66/70 = 94.3%** of our FACT-70 rubric (same checker as the LLM evals). The 4 remaining items are eval quirks: their gold/src is a later paragraph, not the article lead (e.g. `Formula 1`, `Riton`). Script + result: [`faq/`](faq/) (`faq_v4_eval.py`, `faq_lookup_v4.json`). Implication: for questions naming a Wikipedia entity, retrieval beats weight knowledge at zero GPU cost — use RAG/FAQ for facts and save SFT/CPT budget for reasoning/tool skill.

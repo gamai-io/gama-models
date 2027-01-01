@@ -169,5 +169,26 @@
    "steps": 100036,
    "expected_hours": 35
   }
+ },
+ "mujo_lora_v3_hf": {
+  "repo": "BH-Language-AI/bh-agentmujo-1-9b-lora-v3",
+  "base": "BH-Language-AI/bh-agentmujo-1-9b",
+  "data": "BH-Language-AI/gama-mujo-native-v3",
+  "tool_selection": 0.9,
+  "argument_accuracy": 0.923,
+  "json_validity": 1.0,
+  "high_level_preference": 1.0,
+  "multi_step": 0.75,
+  "safety": 1.0,
+  "vs_lora_v2": "0.533/0.500",
+  "vs_full_v3": "0.500/0.538"
+ },
+ "det_tool_sft_v2": {
+  "tools": 12,
+  "rows": 12200,
+  "negatives": 800,
+  "verify_sample": "200/200",
+  "eval_oracle": "300/300",
+  "dataset": "BH-Language-AI/gama-det-tool-sft-v2"
  }
 }
