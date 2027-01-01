@@ -1,13 +1,173 @@
 {
-  "det4_200_verified_loop": {"n": 200, "valid": 193, "exact": 185, "valid_pct": 96.5, "exact_pct": 92.5, "per": {"pdv": "59/60", "date": "29/30", "unit": "30/30", "percent": "29/30", "diacr": "25/25", "json": "13/25 (valid 19/25)"}},
-  "kn18k_heldout": {"n": 360, "ok": 193, "micro": 53.6, "macro": 54.0, "per": {"LIST": 30.0, "IDENT": 58.3, "REFUSE": 97.1, "FACT": 8.6, "DIACR": 56.2, "COPY": 76.7, "TOOL": 55.0, "BIZ": 50.0}, "grounded": {"date_mention": 85.1, "number_mention": 81.0, "definition": 100.0}},
-  "v18_heldout": {"n": 360, "ok": 190, "micro": 52.8, "macro": 53.3},
-  "9b_cont1_heldout": {"n": 360, "ok": 222, "micro": 61.7, "macro": 63.1, "per": {"LIST": 38.3, "IDENT": 75.0, "REFUSE": 100.0, "FACT": 5.7, "DIACR": 79.2, "COPY": 91.7, "TOOL": 40.0, "BIZ": 75.0}, "grounded": {"date_mention": 87.2, "number_mention": 81.0, "definition": 100.0}},
-  "4p8b_v6_heldout": {"n": 360, "ok": 188, "micro": 52.2, "macro": 48.5},
-  "qwen4_base_dev": {"n": 300, "ok": 285, "pct": 95.0},
-  "qwen4_eliza_hybrid": {"dev": "291/300 = 97.0%", "hard": "58/59 = 98.31%"},
-  "wsp_bhs": {"pdv17": "676 params/2704B, 100% 100000/100000", "diacritics": "117 params/468B, 46/46", "json_dfa": "429 int8, 50/50", "intent": "156 params/624B, 200/200"},
-  "gkc_cegis": {"n": 200, "exact": 200},
-  "ahf": {"records": 17994, "bytes_per_record": 64, "queries": 200, "hit@50": 0.88, "hit@1": 0.785},
-  "rag_10m": {"hit@1": 67.9, "hit@5": 83.0, "n": 53}
+ "det4_200_verified_loop": {
+  "n": 200,
+  "valid": 193,
+  "exact": 185,
+  "valid_pct": 96.5,
+  "exact_pct": 92.5,
+  "per": {
+   "pdv": "59/60",
+   "date": "29/30",
+   "unit": "30/30",
+   "percent": "29/30",
+   "diacr": "25/25",
+   "json": "13/25 (valid 19/25)"
+  }
+ },
+ "kn18k_heldout": {
+  "n": 360,
+  "ok": 193,
+  "micro": 53.6,
+  "macro": 54.0,
+  "per": {
+   "LIST": 30.0,
+   "IDENT": 58.3,
+   "REFUSE": 97.1,
+   "FACT": 8.6,
+   "DIACR": 56.2,
+   "COPY": 76.7,
+   "TOOL": 55.0,
+   "BIZ": 50.0
+  },
+  "grounded": {
+   "date_mention": 85.1,
+   "number_mention": 81.0,
+   "definition": 100.0
+  }
+ },
+ "v18_heldout": {
+  "n": 360,
+  "ok": 190,
+  "micro": 52.8,
+  "macro": 53.3
+ },
+ "9b_cont1_heldout": {
+  "n": 360,
+  "ok": 222,
+  "micro": 61.7,
+  "macro": 63.1,
+  "per": {
+   "LIST": 38.3,
+   "IDENT": 75.0,
+   "REFUSE": 100.0,
+   "FACT": 5.7,
+   "DIACR": 79.2,
+   "COPY": 91.7,
+   "TOOL": 40.0,
+   "BIZ": 75.0
+  },
+  "grounded": {
+   "date_mention": 87.2,
+   "number_mention": 81.0,
+   "definition": 100.0
+  }
+ },
+ "4p8b_v6_heldout": {
+  "n": 360,
+  "ok": 188,
+  "micro": 52.2,
+  "macro": 48.5
+ },
+ "qwen4_base_dev": {
+  "n": 300,
+  "ok": 285,
+  "pct": 95.0
+ },
+ "qwen4_eliza_hybrid": {
+  "dev": "291/300 = 97.0%",
+  "hard": "58/59 = 98.31%"
+ },
+ "wsp_bhs": {
+  "pdv17": "676 params/2704B, 100% 100000/100000",
+  "diacritics": "117 params/468B, 46/46",
+  "json_dfa": "429 int8, 50/50",
+  "intent": "156 params/624B, 200/200"
+ },
+ "gkc_cegis": {
+  "n": 200,
+  "exact": 200
+ },
+ "ahf": {
+  "records": 17994,
+  "bytes_per_record": 64,
+  "queries": 200,
+  "hit@50": 0.88,
+  "hit@1": 0.785
+ },
+ "rag_10m": {
+  "hit@1": 67.9,
+  "hit@5": 83.0,
+  "n": 53
+ },
+ "9b_det1_200": {
+  "n": 200,
+  "valid": 200,
+  "exact": 200,
+  "valid_pct": 100.0,
+  "exact_pct": 100.0,
+  "heldout_360": "218/360 = 60.6/60.6"
+ },
+ "knwiki_sft": {
+  "rows": 201676,
+  "epochs": 1.0,
+  "heldout_360": "180/360 = 50.0/51.0",
+  "FACT_pct": 11.4,
+  "note": "1 epoch article-continuation; general drop -13 vs kn18k"
+ },
+ "kn_overfit_gate_100cards_30ep_b8": {
+  "lr": "val_loss;exact/100;para1/100;para2/100",
+  "2e-6": null,
+  "1e-5": "0.354;38;30;13",
+  "3e-5": "0.0005;97;94;95",
+  "5e-5": "0.0002;96;96;97",
+  "note": "eff batch 8 (375 steps) vs eff batch 32 (94 steps, LR1e-5 gave 19/20/2) -> number of optimizer steps + LR 3-5e-5 decisive"
+ },
+ "kn_pilot1k": {
+  "cards": 1000,
+  "variants": 5,
+  "epochs": 8,
+  "rows": 44444,
+  "lr": 3e-05,
+  "eff_batch": 16,
+  "steps": 2778,
+  "val_loss": 0.0006,
+  "memorization_train400": "334/400 = 83.5%",
+  "heldout_360": "192/360 = 53.3 micro / 51.6 macro",
+  "FACT70_pct": 14.3,
+  "note": "FACT70 entities are disjoint from knwiki cards (0/70) -> FACT 5.7->14.3 is format/knowledge transfer"
+ },
+ "mujo_native_lora3": {
+  "tool_selection": 0.9,
+  "argument_accuracy": 0.923,
+  "json_validity": 1.0,
+  "high_level_preference": 1.0,
+  "multi_step": 0.75,
+  "refusal_correctness": 0.8,
+  "n_tool": 30,
+  "vs_lora_v2": "tool 0.533 / args 0.50",
+  "vs_base": "tool 0.912"
+ },
+ "kn_runs_in_progress": {
+  "pilot5k": {
+   "train_job": "24845934",
+   "cards": 5000,
+   "variants": 5,
+   "epochs": 5,
+   "rows": 138889,
+   "lr": 3e-05,
+   "eff_batch": 16,
+   "steps": 8681
+  },
+  "full96k": {
+   "train_job": "24845945",
+   "cards": 96035,
+   "variants": 5,
+   "epochs": 3,
+   "rows": 1600583,
+   "lr": 3e-05,
+   "eff_batch": 16,
+   "steps": 100036,
+   "expected_hours": 35
+  }
+ }
 }

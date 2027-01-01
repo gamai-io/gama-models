@@ -45,6 +45,31 @@ Training script: [`models/sft_2p4b_admin.py`](models/sft_2p4b_admin.py) (from LU
 - Zenodo DOI: https://doi.org/10.5281/zenodo.25869266
 - dev.to article: https://dev.to/renatoschustdot/gama-models-v1-from-scratch-bosnian-24b9b-llms-925-deterministic-tool-use-and-llm-written-38l6
 
+## Knowledge-card SFT: overfit gate + pilots (2027-01-01)
+
+We tested whether Bosnian Wikipedia knowledge cards can be memorized into our 2.4B from-scratch model (`bs_llm`) and generalise to paraphrased questions. Recipe: answer-only loss, seq 512, initialise from general `sft_2p4b_v18`, 5 question templates per entity, 10% replay.
+
+**Overfit gate (100 cards, 30 epochs, effective batch 8 = 375 steps):**
+
+| LR | answer CE (val) | exact | para 1 | para 2 (unseen template) |
+|---|---:|---:|---:|---:|
+| 1e-5 | 0.354 | 38/100 | 30/100 | 13/100 |
+| **3e-5** | **0.0005** | **97/100** | **94/100** | **95/100** |
+| 5e-5 | 0.0002 | 96/100 | 96/100 | 97/100 |
+
+With effective batch 32 (only 94 optimizer steps) even LR 1e-5 reached 19/100 → **number of optimizer steps and LR 3–5e-5 are decisive**, not capacity/format.
+
+**1k pilot** (1,000 entities × 5 templates × 8 epochs = 40,000 rows + 10% replay = 44,444 rows; LR 3e-5, eff. batch 16, 2,778 steps, ~58 min on 1 LUMI node):
+- answer CE 0.0006, train memorization **334/400 = 83.5%** (100 sampled train cards × 4 templates; eval max_new=90 truncates some long leads)
+- held-out 360 rubric: **192/360 = 53.3 micro / 51.6 macro** (v18: 190; general preserved)
+- **FACT 14.3% (10/70)** vs v18 5.7% / kn18k 8.6% — and the 70 FACT entities are **disjoint** from the knwiki card set (0/70 covered), so this is transfer from answer-style SFT, not memorisation leakage.
+
+**Negative control — knwiki (201k article-continuation cards, 1 epoch):** held-out 180/360 = 50.0/51.0, FACT 11.4% (8/70) → 1 epoch of continuation-style cards hurts general ability and barely moves FACT. Confirms the exposure/format diagnosis.
+
+**Running now:** 5k pilot (5,000 × 5 × 5 = 125k + replay, 8,681 steps) and full 96k card run (96,035 × 5 × 3 = 1.44M + replay, 100,036 steps, expected ~35h on 1 LUMI node). Datasets: [`BH-Language-AI/gama-bhs-knowledge-qa-5k`](https://huggingface.co/datasets/BH-Language-AI/gama-bhs-knowledge-qa-5k) (25,000 unique cards) and [`BH-Language-AI/gama-bhs-knowledge-qa-96k`](https://huggingface.co/datasets/BH-Language-AI/gama-bhs-knowledge-qa-96k) (480,175 unique cards, CC BY-SA 4.0 from bs.wikipedia).
+
+**Mujo native LoRA v3** (Qwen3.5-9B AgentMujo, our canonical XML tool_calls + exact SYSTEM prompt, r64, 350 steps, LR 5e-5): tool_selection **0.900**, argument_accuracy **0.923**, json_validity 1.0, high_level_preference 1.0 (vs LoRA v2 0.533/0.50; base 0.912).
+
 ## Zero-GPU FAQ/gazetteer lookup baseline (P1)
 
 A pure lexical gazetteer over the 72,902 Bosnian Wikipedia pages (rightmost-longest title match in the question + first paragraph, no model, no embeddings; 3.7 s total on CPU including loading) answers **66/70 = 94.3%** of our FACT-70 rubric (same checker as the LLM evals). The 4 remaining items are eval quirks: their gold/src is a later paragraph, not the article lead (e.g. `Formula 1`, `Riton`). Script + result: [`faq/`](faq/) (`faq_v4_eval.py`, `faq_lookup_v4.json`). Implication: for questions naming a Wikipedia entity, retrieval beats weight knowledge at zero GPU cost — use RAG/FAQ for facts and save SFT/CPT budget for reasoning/tool skill.
