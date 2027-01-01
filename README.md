@@ -6,7 +6,7 @@ Models, datasets, evaluations and research artefacts from the GAMA project (Bosn
 
 | Model | Type | Key result (our internal benchmarks) |
 |---|---|---|
-| [`BH-Language-AI/gama-2p4b-tools-det4`](https://huggingface.co/BH-Language-AI/gama-2p4b-tools-det4) | 2.41B from-scratch `bs_llm`, tool specialist | **185/200 = 92.5% exact** (valid 193/200 = 96.5%) on 200 deterministic tasks with verified tool-loop (6 tools: pdv17, date_add, convert, percent, strip_diacritics, json_check) |
+| [`BH-Language-AI/gama-2p4b-tools-det4`](https://huggingface.co/BH-Language-AI/gama-2p4b-tools-det4) | 2.41B from-scratch `bs_llm`, tool specialist | **185/200 = 92.5% exact** (valid 193/200 = 96.5%) on 200 deterministic tasks with verified tool-loop (6 tools: pdv17, date_add, convert, percent, strip_diacritics, json_check); general held-out 186/360 = 51.7/50.9 |
 | [`BH-Language-AI/gama-2p4b-general-v18kn`](https://huggingface.co/BH-Language-AI/gama-2p4b-general-v18kn) | 2.41B from-scratch `bs_llm`, general chat+knowledge | **193/360 = 53.6 micro / 54.0 macro** on our held-out 360 rubric (best 2.4B); FACT 8.6%, TOOL 55%, REFUSE 97.1% |
 | [`BH-Language-AI/gama-9b-chat-cont`](https://huggingface.co/BH-Language-AI/gama-9b-chat-cont) | 9.0B from-scratch `bs_llm` (136 layers) | **222/360 = 61.7 micro / 63.1 macro** — best general from-scratch 9B (LIST 38.3, IDENT 75.0, REFUSE 100, DIACR 79.2, COPY 91.7, TOOL 40, BIZ 75, FACT 5.7) |
 

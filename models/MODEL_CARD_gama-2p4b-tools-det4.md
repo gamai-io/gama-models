@@ -31,6 +31,8 @@ Held-out deterministic benchmark (200 tasks, 60/30/30/30/25/25 per family), veri
 
 Per family exact: pdv 59/60 · date_add 29/30 · convert 30/30 · percent 29/30 · diacritics 25/25 · json_check 13/25 (valid 19/25).
 
+**General rubric check:** on our held-out 360 rubric this checkpoint scores **186/360 = 51.7 micro / 50.9 macro** (v17 base: 185/360, best general kn18k: 193/360) — it stays close to its parent while reaching 92.5% exact on deterministic tools.
+
 ## Training recipe
 1. from-scratch BHS base (`base2p4b`)
 2. SFT v9 (canonical tools) → v17 (general SFT, 31,998 rows, 1000 steps, LR 2.5e-6, admin BATCH=2 ACC=2)
