@@ -1,0 +1,27 @@
+{
+ "n": 200,
+ "router_ok": 200,
+ "exact": 200,
+ "by_cat": {
+  "pdv": "60/60",
+  "date": "30/30",
+  "unit": "30/30",
+  "percent": "30/30",
+  "diacr": "25/25",
+  "json": "25/25"
+ },
+ "card_tests": {},
+ "errors": [],
+ "pdv_card": {
+  "compile_sec": 1.18,
+  "elf_bytes": 40544,
+  "n_cases": 60
+ },
+ "card_self": {
+  "invalid_rejected": "3/3",
+  "grammar": "schema required args enforced in router"
+ },
+ "router_pct": 100.0,
+ "exact_pct": 100.0,
+ "sec": 1.18
+}

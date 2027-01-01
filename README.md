@@ -1,0 +1,54 @@
+# GAMA Models — from-scratch Bosnian models, deterministic tools, universal harness SFT, weight-space oracles
+
+Models, datasets, evaluations and research artefacts from the GAMA project (Bosnia and Herzegovina).
+
+## Published models (HuggingFace, org [`BH-Language-AI`](https://huggingface.co/BH-Language-AI))
+
+| Model | Type | Key result (our internal benchmarks) |
+|---|---|---|
+| [`BH-Language-AI/gama-2p4b-tools-det4`](https://huggingface.co/BH-Language-AI/gama-2p4b-tools-det4) | 2.41B from-scratch `bs_llm`, tool specialist | **185/200 = 92.5% exact** (valid 193/200 = 96.5%) on 200 deterministic tasks with verified tool-loop (6 tools: pdv17, date_add, convert, percent, strip_diacritics, json_check) |
+| [`BH-Language-AI/gama-2p4b-general-v18kn`](https://huggingface.co/BH-Language-AI/gama-2p4b-general-v18kn) | 2.41B from-scratch `bs_llm`, general chat+knowledge | **193/360 = 53.6 micro / 54.0 macro** on our held-out 360 rubric (best 2.4B); FACT 8.6%, TOOL 55%, REFUSE 97.1% |
+| [`BH-Language-AI/gama-9b-chat-cont`](https://huggingface.co/BH-Language-AI/gama-9b-chat-cont) | 9.0B from-scratch `bs_llm` (136 layers) | **222/360 = 61.7 micro / 63.1 macro** — best general from-scratch 9B (LIST 38.3, IDENT 75.0, REFUSE 100, DIACR 79.2, COPY 91.7, TOOL 40, BIZ 75, FACT 5.7) |
+
+All are custom architectures: load with `trust_remote_code=True` (config + `modeling_bs_llm.py` + `configuration_bs_llm.py` are inside each repo). Max context 1024, vocab 65,536, RoPE, bf16. Weights are `pytorch_model.bin` (state_dict); no GGUF yet.
+
+## Datasets (HuggingFace)
+
+- [`BH-Language-AI/gama-universal-harness-sft`](https://huggingface.co/datasets/BH-Language-AI/gama-universal-harness-sft) — **17,005** tool-call SFT rows across 8 harnesses (GAMA, opencode, Claude Code, Codex CLI, Cursor, Gemini CLI, Cline, Goose), 96 tools, 3 formats (`<tool_call>` XML, `<tool_use>`, OpenAI JSON), 795 multi-turn, 1,105 negatives, 0 contamination, verified 100% valid.
+- [`BH-Language-AI/gama-det-tool-sft`](https://huggingface.co/datasets/BH-Language-AI/gama-det-tool-sft) — 2,100 deterministic-tool SFT rows + 500 negatives.
+
+## Weight-Space oracle modules (no training, no GPU)
+
+LLM-written small neural modules (DeepSeek V4.1 Flash generated, 6 API calls, ~2.4 min) that implement deterministic BHS tasks with 100% accuracy:
+
+| Module | Parameters / size | Exact |
+|---|---|---|
+| PDV 17% HALF_UP (two looped blocks, 0–999.99 KM) | 676 params = 2,704 B | 100,000/100,000 (+ 1,000,000/1,000,000 on 6-digit) |
+| BHS diacritics transducer (12→9 linear) | 117 params = 468 B | 46/46 |
+| JSON schema DFA (33 states × 13 byte classes) | 429 ints = 429 B (int8) | 50/50 |
+| Intent classifier 6 tools (25→6 linear) | 156 params = 624 B | 200/200 |
+
+Scripts & raw results: [`wsp/`](wsp/) (`run_exp.py`, `wsp_bhs.py`, `wsp_bhs_results.json`).
+Related prototypes: [`gkc_ahf/`](gkc_ahf/) — GKC-CEGIS (GAMA-L executable knowledge cards + router): **200/200 exact** on the same 200 deterministic tasks; AHF (HDC role-block prefilter): hit@50 0.88 on 17,994 real Wikipedia-bs records, 64 B/record.
+
+## Reproduce the 2.4B tool model (EXP3 recipe)
+
+1. `det_tool_sft_v1` (2,100 rows) — system prompt with 6 tool signatures + `<tool_call>{"name","arguments"}</tool_call>` format
+2. Start from `BH-Language-AI/gama-2p4b-general-v18kn`'s ancestor (v17): 400 steps LR 4e-6, BATCH=1 ACC=2, SEQ 1024 on 2,100 rows → 163/200 exact
+3. Add 573 json_check cards + 600 replay, 150 steps LR 2e-6 → **185/200 exact**
+4. Evaluate with ELIZA-BOX tool schema validator + deterministic executor + up to 2 retries (greedy)
+
+Training script: [`models/sft_2p4b_admin.py`](models/sft_2p4b_admin.py) (from LUMI runs; see model cards for full recipes).
+
+## Honest caveats
+
+- All numbers are on our **internal** benchmarks (held-out 360 rubric; 200-task deterministic benchmark; 17,994-record retrieval test), not third-party leaderboards.
+- 2.4B general model: world knowledge in weights is still low (FACT 8.6%); use RAG (gama-lite, 10M corpus) for open-domain facts.
+- 9B model: FACT 5.7%, TOOL 40%; best for Bosnian chat/format/refusal/grounding.
+- No GGUF quantization published yet; custom architecture requires `trust_remote_code=True`.
+- Knowledge-card pilot with 5k cards gave +1 FACT question (5.7→7.1%); 26.9k cards gave 8.6%; a 201k bs-Wikipedia run is in progress (check repo/HF for updates).
+- Related published releases: [ELIZA-BOX v1.1.0](https://github.com/gamai-io/eliza-box) (DOI 10.5281/zenodo.25839404), [gama-lite v1.0.0](https://github.com/gamai-io/gama-lite) (DOI 10.5281/zenodo.25839416).
+
+## License
+
+Code and model weights: Apache-2.0. Model cards/reports: CC-BY-4.0.

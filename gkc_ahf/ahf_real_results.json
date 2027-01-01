@@ -1,0 +1,11 @@
+{
+ "records": 17994,
+ "D": 256,
+ "bytes_per_record": 64,
+ "queries": 200,
+ "hdc_hit@50": 0.88,
+ "hdc_hit@1": 0.785,
+ "exact_filter_hit@50": 0.0,
+ "flat_expected_hit@50": 0.0028,
+ "q_sec": 5.92
+}

@@ -1,0 +1,13 @@
+{
+  "det4_200_verified_loop": {"n": 200, "valid": 193, "exact": 185, "valid_pct": 96.5, "exact_pct": 92.5, "per": {"pdv": "59/60", "date": "29/30", "unit": "30/30", "percent": "29/30", "diacr": "25/25", "json": "13/25 (valid 19/25)"}},
+  "kn18k_heldout": {"n": 360, "ok": 193, "micro": 53.6, "macro": 54.0, "per": {"LIST": 30.0, "IDENT": 58.3, "REFUSE": 97.1, "FACT": 8.6, "DIACR": 56.2, "COPY": 76.7, "TOOL": 55.0, "BIZ": 50.0}, "grounded": {"date_mention": 85.1, "number_mention": 81.0, "definition": 100.0}},
+  "v18_heldout": {"n": 360, "ok": 190, "micro": 52.8, "macro": 53.3},
+  "9b_cont1_heldout": {"n": 360, "ok": 222, "micro": 61.7, "macro": 63.1, "per": {"LIST": 38.3, "IDENT": 75.0, "REFUSE": 100.0, "FACT": 5.7, "DIACR": 79.2, "COPY": 91.7, "TOOL": 40.0, "BIZ": 75.0}, "grounded": {"date_mention": 87.2, "number_mention": 81.0, "definition": 100.0}},
+  "4p8b_v6_heldout": {"n": 360, "ok": 188, "micro": 52.2, "macro": 48.5},
+  "qwen4_base_dev": {"n": 300, "ok": 285, "pct": 95.0},
+  "qwen4_eliza_hybrid": {"dev": "291/300 = 97.0%", "hard": "58/59 = 98.31%"},
+  "wsp_bhs": {"pdv17": "676 params/2704B, 100% 100000/100000", "diacritics": "117 params/468B, 46/46", "json_dfa": "429 int8, 50/50", "intent": "156 params/624B, 200/200"},
+  "gkc_cegis": {"n": 200, "exact": 200},
+  "ahf": {"records": 17994, "bytes_per_record": 64, "queries": 200, "hit@50": 0.88, "hit@1": 0.785},
+  "rag_10m": {"hit@1": 67.9, "hit@5": 83.0, "n": 53}
+}
