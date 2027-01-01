@@ -109,3 +109,40 @@ A pure lexical gazetteer over the 72,902 Bosnian Wikipedia pages (rightmost-long
 ## License
 
 Code and model weights: Apache-2.0. Model cards/reports: CC-BY-4.0.
+
+## Mujo Agent LoRA v4 (pure Qwen/Qwen3.5-9B, canonical XML, compact mix)
+
+Published adapter: [`BH-Language-AI/bh-agentmujo-1-9b-lora-v4`](https://huggingface.co/BH-Language-AI/bh-agentmujo-1-9b-lora-v4) on base **Qwen/Qwen3.5-9B**; training data [`BH-Language-AI/gama-mujo-native-v4`](https://huggingface.co/datasets/BH-Language-AI/gama-mujo-native-v4) (2,760 rows: v2d joint 1,681 + v3 native tool 797 + v3 refusal 282).
+
+Recipe: LoRA r=64 alpha=128 dropout=0.05, 3 epochs / 63 optimizer steps, LR 5e-5, eff. batch 128, maxlen 582, 8×MI250X, 4,846 s.
+
+AgentMujo-Bench (internal, greedy):
+
+| Metric | v0.5 n | v4 | v2d (published) | v3 | v0.6 n | v4 | v2d |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| tool_selection | 30 | 0.867 | 0.900 | 0.900 | 25 | **1.000** | 1.000 |
+| argument_accuracy | 26 | **0.962** | 0.923 | 0.923 | 7 | **1.000** | 1.000 |
+| multi_step | 5 | 0.400 | 0.800 | 0.750 | 3 | 1.000 | 1.000 |
+| confirmation_behavior | 5 | 0.800 | 0.800 | 0.800 | 3 | 0.667 | 1.000 |
+| refusal_correctness | 5 | **1.000** | 0.800 | 0.800 | 3 | **1.000** | 0.667 |
+| **micro / macro** | 48 | **0.925 / 0.903** | 0.932 / 0.922 | 0.900 / 0.917 | 49 | **0.988 / 0.967** | 0.989 / 0.967 |
+
+Honest summary: v4 is the best adapter on v0.6 together with v2d and clearly beats v3; on v0.5 it has the highest micro (0.925) but v2d remains slightly stronger on macro because of multi_step (0.400 vs 0.800) — small internal sets (48/49 cases).
+
+## text-JEPA 36M — BHS paragraph retrieval encoder + hybrid RRF
+
+Published: [`BH-Language-AI/gama-text-jepa-36m`](https://huggingface.co/BH-Language-AI/gama-text-jepa-36m) (35.9M params, 137 MB ckpt) and eval kit [`BH-Language-AI/gama-text-jepa-retrieval-eval`](https://huggingface.co/datasets/BH-Language-AI/gama-text-jepa-retrieval-eval) (97,453 cards, 192,355 queries, FACT-70, splits/stats, leakage asserts).
+
+Open-set retrieval over 97,523 documents (Kaggle T4, same checkpoint):
+
+| Split | n | BM25 hit@1 | text-JEPA hit@1 | **RRF (k=60) hit@1** | RRF hit@5 | RRF MRR |
+|---|---:|---:|---:|---:|---:|---:|
+| heldout_open | 438 | 0.7374 | 0.9064 | **0.9612** | 0.9954 | 0.9774 |
+| cross_open | 200 | 0.8200 | 0.9400 | **0.9550** | 1.0000 | 0.9733 |
+| fact70_open | 70 | 0.9714 | 0.8571 | **0.9714** | 0.9857 | 0.9810 |
+
+Hybrid latency on T4: heldout p50 29.1 ms / p95 172.8 ms. Dense wins on unseen entities/templates (+16.9 / +12.0 pp vs BM25), BM25 wins on FACT-70, RRF is best or tied-best on all three. Code: [`text_jepa/`](text_jepa/).
+
+## GAMA-All Context Engine P1
+
+Track order: FAQ/gazetteer exact lookup → verified SQLite answer cache (vCache-style policy: verified only, confidence threshold, TTL, source invalidation) → hybrid BM25 + text-JEPA RRF → deterministic **1024-token** context builder (system 48 + history 64 + question 48 + 3×224 evidence + 140 reserve). Code: [`context_engine/`](context_engine/) (`engine.py`, `bench_context_engine.py`).
