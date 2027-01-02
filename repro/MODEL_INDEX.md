@@ -21,6 +21,7 @@ Clean eval baselines (300 tasks, `det_eval_v2_clean.jsonl`, oracle 300/300): **d
 | `bh-agentmujo-2-9b-lora` (v2d) | Qwen3.5-9B derivative | 0.932 / 0.922 | 0.989 / 0.967 | reference; multi_step 0.800, confirmation 0.800 (v0.5) |
 | `bh-agentmujo-1-9b-lora-v3` | bh-agentmujo-1-9b | 0.900 / 0.917 | 0.923 / 0.859 | 5,220 native rows, 350 steps |
 | `bh-agentmujo-1-9b-lora-v4` | **Qwen/Qwen3.5-9B** | **0.925 / 0.903** | **0.988 / 0.967** | 2,760 rows (v2d 1,681 + v3 tool 797 + refusal 282), 63 steps, 4,846 s |
+| `bh-agentmujo-1-9b-lora-v5` | **Qwen/Qwen3.5-9B** (init v4) | **0.975 / 0.979** | **1.000 / 1.000** | best adapter; 2,855 rows (v4 + 95 targeted confirmation/multi-step/refusal), 44 steps, 3,462 s; v0.5 multi_step 0.857, confirmation 1.000 |
 | `bh-agentmujo-4b-lora-v3` | Qwen3.5-4B QLoRA | 0.833 / 0.846 | 0.880 / 1.000 | 4B sibling |
 | `bh-agentmujo-1-9b-lora-v3-GGUF` | merged v3 | — | — | Q4_K_M/Q8_0; llama-cli tested |
 

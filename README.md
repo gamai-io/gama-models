@@ -97,6 +97,18 @@ Also published: [`BH-Language-AI/gama-det-tool-sft-v2`](https://huggingface.co/d
 
 A pure lexical gazetteer over the 72,902 Bosnian Wikipedia pages (rightmost-longest title match in the question + first paragraph, no model, no embeddings; 3.7 s total on CPU including loading) answers **66/70 = 94.3%** of our FACT-70 rubric (same checker as the LLM evals). The 4 remaining items are eval quirks: their gold/src is a later paragraph, not the article lead (e.g. `Formula 1`, `Riton`). Script + result: [`faq/`](faq/) (`faq_v4_eval.py`, `faq_lookup_v4.json`). Implication: for questions naming a Wikipedia entity, retrieval beats weight knowledge at zero GPU cost — use RAG/FAQ for facts and save SFT/CPT budget for reasoning/tool skill.
 
+
+## Mujo Agent LoRA v5 — confirmation + multi-step fix (best adapter)
+
+Published adapter: [`BH-Language-AI/bh-agentmujo-1-9b-lora-v5`](https://huggingface.co/BH-Language-AI/bh-agentmujo-1-9b-lora-v5) (commit `4a261cbe`), base **Qwen/Qwen3.5-9B**, initialised from LoRA v4; data [`BH-Language-AI/gama-mujo-native-v5`](https://huggingface.co/datasets/BH-Language-AI/gama-mujo-native-v5) (2,855 rows = v4 2,760 + 95 targeted: 30 confirmation + 4 hard refusal + 61 multi-step `<tool_response>` chains). Training: 2 epochs / 44 steps, LR 2e-5, 3,462 s on 8×MI250X.
+
+| Bench | v5 | v4 | v2d | v3 |
+|---|---:|---:|---:|---:|
+| AgentMujo-Bench v0.5 (48) micro / macro | **0.975 / 0.979** | 0.925 / 0.903 | 0.932 / 0.922 | 0.900 / 0.917 |
+| AgentMujo-Bench v0.6 (49) micro / macro | **1.000 / 1.000** | 0.988 / 0.967 | 0.989 / 0.967 | 0.923 / 0.859 |
+
+v0.5 fixes: multi_step 0.400→**0.857**, confirmation 0.800→**1.000**, tool_selection 0.867→**0.967**; v0.6 every category 1.000. Caveat: internal 48/49-case benchmarks; 95 targeted rows address failure modes observed on validation runs but benchmark prompts were not copied.
+
 ## Honest caveats
 
 - All numbers are on our **internal** benchmarks (held-out 360 rubric; 200-task deterministic benchmark; 17,994-record retrieval test), not third-party leaderboards.
