@@ -1,0 +1,180 @@
+# HF org inventory — BH-Language-AI (2027-01-02)
+
+## Models (84)
+
+- `BH-Language-AI/README` — 2 files, weights 0.0 MB (code/results); sha `611e6e0c`
+- `BH-Language-AI/bh-agentmujo-1-2b` — 11 files, weights 4413.9 MB (model-q8.gguf, model.safetensors); sha `e219bdee`
+- `BH-Language-AI/bh-agentmujo-1-4b` — 11 files, weights 11194.1 MB (model-q8.gguf, model.safetensors); sha `a62c3fe3`
+- `BH-Language-AI/bh-agentmujo-1-4b-8q` — 10 files, weights 23317.2 MB (model-q8-4b-dpo01.gguf, model-q8-4b-dpo02.gguf, model-q8-v0.2.gguf); sha `1f8f7846`
+- `BH-Language-AI/bh-agentmujo-1-9b` — 16 files, weights 75984.7 MB (model-Q8_0.gguf, model-q8-gold01.gguf, model-q8-gold02.gguf); sha `69a16f4b`
+- `BH-Language-AI/bh-agentmujo-1-9b-8q` — 5 files, weights 9527.5 MB (model-q8.gguf); sha `7dd380e5`
+- `BH-Language-AI/bh-agentmujo-1-9b-9q-bundle` — 35 files, weights 304880.0 MB (archive/model-gold06-Q8_0.gguf, archive/model-q8-9b-dpo01.gguf, archive/model-q8-gold01.gguf); sha `63fe3129`
+- `BH-Language-AI/bh-agentmujo-1-9b-lora-v3` — 5 files, weights 465.6 MB (adapter_model.safetensors); sha `044f0a2d`
+- `BH-Language-AI/bh-agentmujo-1-9b-lora-v3-GGUF` — 4 files, weights 15208.5 MB (mujo_lora_v3-Q4_K_M.gguf, mujo_lora_v3-Q8_0.gguf); sha `3a1b73af`
+- `BH-Language-AI/bh-agentmujo-1-9b-lora-v4` — 4 files, weights 465.6 MB (adapter_model.safetensors); sha `47f6abf5`
+- `BH-Language-AI/bh-agentmujo-1-9b-lora-v5` — 4 files, weights 465.6 MB (adapter_model.safetensors); sha `4a261cbe`
+- `BH-Language-AI/bh-agentmujo-2-9b-lora` — 15 files, weights 465.6 MB (adapter_model.safetensors); sha `0848d289`
+- `BH-Language-AI/bh-agentmujo-4b-lora-v3` — 5 files, weights 339.8 MB (adapter_model.safetensors); sha `33adf828`
+- `BH-Language-AI/bh-decision-1-2b` — 7 files, weights 139.5 MB (adapter_model.safetensors); sha `8c9ce6fe`
+- `BH-Language-AI/bh-decision-1-4b` — 7 files, weights 264.3 MB (adapter_model.safetensors); sha `999b86fc`
+- `BH-Language-AI/bh-decision-1-9b` — 6 files, weights 232.8 MB (adapter_model.safetensors); sha `281980a9`
+- `BH-Language-AI/bh-decision-2-2b` — 7 files, weights 139.5 MB (adapter_model.safetensors); sha `7175f251`
+- `BH-Language-AI/bh-decision-2-4b` — 8 files, weights 264.3 MB (adapter_model.safetensors); sha `ffd32b42`
+- `BH-Language-AI/bh-decision-2-9b` — 6 files, weights 232.8 MB (adapter_model.safetensors); sha `2e56dad5`
+- `BH-Language-AI/bh-decision-2-9b-merged` — 13 files, weights 17907.7 MB (model-00001-of-00005.safetensors, model-00002-of-00005.safetensors, model-00003-of-00005.safetensors); sha `12856697`
+- `BH-Language-AI/bh-decision-2-9b-merged-GGUF` — 4 files, weights 15208.5 MB (decision2-Q4_K_M.gguf, decision2-Q8_0.gguf); sha `daa33ca7`
+- `BH-Language-AI/bh-embed-118m-bs` — 7 files, weights 470.6 MB (model.safetensors); sha `bdfe4089`
+- `BH-Language-AI/bh-llm-basic-1-2b` — 10 files, weights 4413.9 MB (model-q8-2b-dpo01.gguf, model.safetensors); sha `9b76d376`
+- `BH-Language-AI/bh-llm-basic-1-32b` — 9 files, weights 1073.9 MB (adapter_model.safetensors, training_args.bin); sha `c9edf04e`
+- `BH-Language-AI/bh-llm-basic-1-4b` — 10 files, weights 11194.1 MB (model-q8-4b-dpo01.gguf, model.safetensors); sha `e81e50df`
+- `BH-Language-AI/bh-llm-basic-1-9b` — 11 files, weights 37874.7 MB (model-q8-gold06-backup.gguf, model-q8-joint08.gguf, model.safetensors); sha `fe336c4a`
+- `BH-Language-AI/bh-speech-1-2b` — 9 files, weights 3087.1 MB (model.safetensors); sha `47aec022`
+- `BH-Language-AI/bh-translate-1-9b` — 9 files, weights 116.4 MB (adapter_model.safetensors, training_args.bin); sha `840904ee`
+- `BH-Language-AI/bh-vision-1-2b` — 11 files, weights 108.0 MB (adapter_model.safetensors); sha `1d55b44e`
+- `BH-Language-AI/bh-vision-1-4b` — 11 files, weights 165.6 MB (adapter_model.safetensors); sha `06350e04`
+- `BH-Language-AI/bh-vision-1-8b` — 11 files, weights 207.4 MB (adapter_model.safetensors); sha `bb569276`
+- `BH-Language-AI/bh-vision-2-27b-cua` — 6 files, weights 1275.1 MB (adapter_model.safetensors); sha `7db6f286`
+- `BH-Language-AI/bh-vision-2-27b-cura` — 6 files, weights 1275.1 MB (adapter_model.safetensors); sha `b7a24d1e`
+- `BH-Language-AI/bh-vision-2-8b-cura` — 5 files, weights 465.6 MB (adapter_model.safetensors); sha `7e4cb649`
+- `BH-Language-AI/bs-base-1.2b-t20b` — 14 files, weights 2770.0 MB (model.safetensors); sha `5236cbd6`
+- `BH-Language-AI/bs-base-375m-t2b` — 17 files, weights 885.1 MB (model.safetensors); sha `c7e10b04`
+- `BH-Language-AI/bs-chat-1.2b-rag-v2` — 16 files, weights 2468.0 MB (model.safetensors); sha `e6f21a11`
+- `BH-Language-AI/bs-chat-1.2b-v1` — 16 files, weights 4562.7 MB (bschat-1.2b-Q4_K_M.gguf, bschat-1.2b-Q8_0.gguf, model.safetensors); sha `7d584a8f`
+- `BH-Language-AI/bs-chat-1.2b-v2` — 20 files, weights 4562.7 MB (bschat-1.2b-Q4_K_M.gguf, bschat-1.2b-Q8_0.gguf, model.safetensors); sha `f14c88ec`
+- `BH-Language-AI/bs-chat-1.2b-v3` — 21 files, weights 4562.7 MB (bschat-1.2b-Q4_K_M.gguf, bschat-1.2b-Q8_0.gguf, model.safetensors); sha `41728412`
+- `BH-Language-AI/bs-chat-1.2b-v4` — 22 files, weights 4562.7 MB (bschat-1.2b-Q4_K_M.gguf, bschat-1.2b-Q8_0.gguf, model.safetensors); sha `12ed8f18`
+- `BH-Language-AI/bs-chat-1.2b-v4-grounded` — 22 files, weights 4562.7 MB (bschat-1.2b-Q4_K_M.gguf, bschat-1.2b-Q8_0.gguf, model.safetensors); sha `a222ff84`
+- `BH-Language-AI/bs-chat-2.4b-rag-v1` — 17 files, weights 4634.0 MB (model.safetensors); sha `0ac98c7b`
+- `BH-Language-AI/bs-chat-2.4b-rag-v3` — 16 files, weights 4634.0 MB (model.safetensors); sha `555cc0da`
+- `BH-Language-AI/bs-chat-2.4b-v1` — 22 files, weights 8529.3 MB (bschat-24b-Q4_K_M.gguf, bschat-24b-Q8_0.gguf, model.safetensors); sha `b9a4662d`
+- `BH-Language-AI/bs-qwen35-9b-agent-nonthink-v08` — 5 files, weights 820.3 MB (adapter_model.safetensors); sha `d1fa0c2e`
+- `BH-Language-AI/bs-qwen35-9b-agent-nonthink-v08-gguf` — 4 files, weights 27448.2 MB (v08-Q8_0.gguf, v08-bf16.gguf); sha `a94eb45e`
+- `BH-Language-AI/bs-qwen35-9b-agent-nonthink-v08-merged` — 8 files, weights 18819.7 MB (model.safetensors); sha `825f1253`
+- `BH-Language-AI/bs-qwen35-9b-mt-v01` — 9 files, weights 116.4 MB (adapter_model.safetensors, training_args.bin); sha `d86207b7`
+- `BH-Language-AI/bs-sft-1.2b-v4` — 14 files, weights 2770.0 MB (model.safetensors); sha `5b088e15`
+- `BH-Language-AI/bs-sft-1.2b-v4-GGUF` — 4 files, weights 2094.7 MB (bs-sft-1.2b-Q4_K_M.gguf, bs-sft-1.2b-Q8_0.gguf); sha `82aa9c76`
+- `BH-Language-AI/bs-sft-1.2b-v5` — 14 files, weights 2770.0 MB (model.safetensors); sha `b64ccb19`
+- `BH-Language-AI/bs-sft-1.2b-v5-GGUF` — 4 files, weights 2094.7 MB (bs-sft-1.2b-v5-Q4_K_M.gguf, bs-sft-1.2b-v5-Q8_0.gguf); sha `41a86578`
+- `BH-Language-AI/bs-sft-1.2b-v8` — 13 files, weights 2770.0 MB (model.safetensors); sha `c00ce0be`
+- `BH-Language-AI/bs-sft-375m-v4` — 10 files, weights 885.1 MB (model.safetensors); sha `4a37bf06`
+- `BH-Language-AI/bs-toolcall-375m-t4b` — 15 files, weights 885.1 MB (model.safetensors); sha `9ff6859f`
+- `BH-Language-AI/bs-toolcall-375m-t4b-llama` — 9 files, weights 750.9 MB (model.safetensors); sha `bdf1b4f1`
+- `BH-Language-AI/evidencegate-ce-v3` — 8 files, weights 941.3 MB (ce_head.pt, model.safetensors); sha `455985cc`
+- `BH-Language-AI/gama-2p4b-general-v18kn` — 15 files, weights 4936.1 MB (pytorch_model.bin); sha `1a0806b1`
+- `BH-Language-AI/gama-2p4b-general-v18kn-GGUF` — 4 files, weights 3895.3 MB (kn18k-Q4_K_M.gguf, kn18k-Q8_0.gguf); sha `847752e9`
+- `BH-Language-AI/gama-2p4b-tools-det10` — 15 files, weights 4936.1 MB (pytorch_model.bin); sha `1f483c82`
+- `BH-Language-AI/gama-2p4b-tools-det4` — 15 files, weights 4936.1 MB (pytorch_model.bin); sha `5c0e791a`
+- `BH-Language-AI/gama-2p4b-tools-det4-GGUF` — 4 files, weights 3895.3 MB (det4-Q4_K_M.gguf, det4-Q8_0.gguf); sha `f4ae25f9`
+- `BH-Language-AI/gama-9b-chat-cont` — 15 files, weights 17932.2 MB (pytorch_model.bin); sha `9b496ae1`
+- `BH-Language-AI/gama-9b-chat-cont-GGUF` — 4 files, weights 14713.5 MB (chat9b_cont-Q4_K_M.gguf, chat9b_cont-Q8_0.gguf); sha `9ef1c991`
+- `BH-Language-AI/gama-9b-tools-det1` — 15 files, weights 17932.2 MB (pytorch_model.bin); sha `6526463c`
+- `BH-Language-AI/gama-9b-tools-det1-GGUF` — 4 files, weights 14713.5 MB (tools9b_det1-Q4_K_M.gguf, tools9b_det1-Q8_0.gguf); sha `2197b1e9`
+- `BH-Language-AI/gama-cascade-bundle` — 5 files, weights 0.0 MB (code/results); sha `c4b8ba78`
+- `BH-Language-AI/gama-cascade-sspro` — 27 files, weights 0.0 MB (code/results); sha `366c47ba`
+- `BH-Language-AI/gama-meta-selector-v10-heldout` — 6 files, weights 0.0 MB (code/results); sha `b6f68ac1`
+- `BH-Language-AI/gama-text-jepa-36m` — 6 files, weights 143.5 MB (ckpt.pt); sha `a6c7ee2f`
+- `BH-Language-AI/harnessbench-1.2b-lora-text` — 6 files, weights 42.6 MB (adapter_model.safetensors); sha `e8fbab55`
+- `BH-Language-AI/harnessbench-evidence-lora` — 8 files, weights 116.4 MB (adapter_model.safetensors, training_args.bin); sha `27aa1673`
+- `BH-Language-AI/lumi-vl-27b-cua` — 6 files, weights 1275.1 MB (adapter_model.safetensors); sha `0c9b06d8`
+- `BH-Language-AI/lumi-vl-27b-cua-v2` — 9 files, weights 1275.1 MB (adapter_model.safetensors); sha `02bdca02`
+- `BH-Language-AI/lumi-vl-8b-cua` — 6 files, weights 465.6 MB (adapter_model.safetensors); sha `d3478f95`
+- `BH-Language-AI/lumi-vl-8b-cua-4mp-gentle` — 4 files, weights 465.6 MB (adapter_model.safetensors); sha `6bd214ab`
+- `BH-Language-AI/lumi-vl-8b-cua-4mp-orig` — 4 files, weights 465.6 MB (adapter_model.safetensors); sha `a0f4ac8c`
+- `BH-Language-AI/lumi-vl-8b-cua-base4mp` — 4 files, weights 465.6 MB (adapter_model.safetensors); sha `a6c79ef9`
+- `BH-Language-AI/lumi-vl-8b-cua-dpo` — 4 files, weights 465.6 MB (adapter_model.safetensors); sha `ce7997eb`
+- `BH-Language-AI/lumi-vl-8b-cua-hard-v1` — 13 files, weights 465.6 MB (adapter_model.safetensors); sha `68d5017c`
+- `BH-Language-AI/lumi-vl-8b-cua-merged` — 13 files, weights 18819.7 MB (model-00001-of-00004.safetensors, model-00002-of-00004.safetensors, model-00003-of-00004.safetensors); sha `bb8da1c3`
+- `BH-Language-AI/lumi-vl-8b-cua-stage3-4mp` — 4 files, weights 465.6 MB (adapter_model.safetensors); sha `5e58af75`
+- `BH-Language-AI/sspro-repro-baselines` — 10 files, weights 0.0 MB (code/results); sha `99abdf53`
+
+## Datasets (89)
+
+- `BH-Language-AI/KATUN-2026-009-en` — 12 files, 0.5 MB; sha `8adcaa5d`
+- `BH-Language-AI/KATUN-2026-010-en` — 13 files, 0.6 MB; sha `119cf32d`
+- `BH-Language-AI/KATUN-2026-011-en` — 12 files, 0.1 MB; sha `ced90dee`
+- `BH-Language-AI/KATUN-2026-012-en` — 12 files, 0.5 MB; sha `80ad5364`
+- `BH-Language-AI/KATUN-2026-013-en` — 12 files, 0.3 MB; sha `bd09cb25`
+- `BH-Language-AI/KATUN-2026-024-en` — 9 files, 0.3 MB; sha `77d62670`
+- `BH-Language-AI/KATUN-2026-025-en` — 8 files, 0.2 MB; sha `79b3a5be`
+- `BH-Language-AI/KATUN-2026-026-en` — 8 files, 0.2 MB; sha `949f6baf`
+- `BH-Language-AI/KATUN-2026-027-en` — 6 files, 0.1 MB; sha `f597f174`
+- `BH-Language-AI/KATUN-2026-028-en` — 6 files, 0.1 MB; sha `bca9d07c`
+- `BH-Language-AI/KATUN-2026-029-en` — 6 files, 0.1 MB; sha `f3f73605`
+- `BH-Language-AI/KATUN-2026-030-en` — 6 files, 0.1 MB; sha `0b63893e`
+- `BH-Language-AI/KATUN-2026-031-en` — 6 files, 0.1 MB; sha `e170aae1`
+- `BH-Language-AI/KATUN-2026-032-en` — 6 files, 0.1 MB; sha `a2540dd4`
+- `BH-Language-AI/KATUN-2026-033-en` — 6 files, 0.1 MB; sha `5bd50d4f`
+- `BH-Language-AI/agentmujo-bench-v05` — 10 files, 0.1 MB; sha `5dbe0d47`
+- `BH-Language-AI/bh-classify-pilot-v01` — 23 files, 0.4 MB; sha `35b57226`
+- `BH-Language-AI/bh-common-pilot-v01` — 11 files, 55.6 MB; sha `9ed59db0`
+- `BH-Language-AI/bh-conversation-pilot-v01` — 13 files, 0.9 MB; sha `bae0f979`
+- `BH-Language-AI/bh-guard-pilot-v01` — 11 files, 0.2 MB; sha `58da8dbb`
+- `BH-Language-AI/bh-instruct-pilot-v01` — 20 files, 0.5 MB; sha `24595204`
+- `BH-Language-AI/bh-parallel-pilot-v01` — 22 files, 1.4 MB; sha `114c002e`
+- `BH-Language-AI/bh-questions-pilot-v01` — 18 files, 0.3 MB; sha `f2b192ec`
+- `BH-Language-AI/bh-reasoning-pilot-v01` — 15 files, 0.5 MB; sha `02bb4b79`
+- `BH-Language-AI/bh-terminology-pilot-v01` — 15 files, 0.3 MB; sha `dcaf2efd`
+- `BH-Language-AI/bosnianbench` — 31 files, 7.7 MB; sha `f1dbb763`
+- `BH-Language-AI/bosnianbench-retrieval` — 75 files, 51.9 MB; sha `94e9cea7`
+- `BH-Language-AI/bs-agent-coding-v01` — 8 files, 10.4 MB; sha `e6d9e4e0`
+- `BH-Language-AI/bs-agent-confirmation-v01` — 7 files, 1.6 MB; sha `e3842dc4`
+- `BH-Language-AI/bs-agent-dpo-v01` — 13 files, 12.0 MB; sha `5b031983`
+- `BH-Language-AI/bs-agent-function-calling-v01` — 13 files, 8.5 MB; sha `1c7c2a54`
+- `BH-Language-AI/bs-agent-joint-v01` — 65 files, 918.5 MB; sha `4a2d96b9`
+- `BH-Language-AI/bs-agent-knowledge-v01` — 13 files, 38.9 MB; sha `3fae783b`
+- `BH-Language-AI/bs-agent-linux-terminal-v01` — 3 files, 1.0 MB; sha `24090fd9`
+- `BH-Language-AI/bs-agent-rebalance-v01` — 4 files, 0.1 MB; sha `34d611aa`
+- `BH-Language-AI/bs-agent-safety-v01` — 5 files, 3.4 MB; sha `3acc96c6`
+- `BH-Language-AI/bs-agent-terminal-v01` — 12 files, 13.1 MB; sha `46b17ff7`
+- `BH-Language-AI/bs-agent-thinking-v01` — 7 files, 1.5 MB; sha `eb384f9f`
+- `BH-Language-AI/bs-decision-agent-v10-draft-v01` — 6 files, 0.1 MB; sha `8272c078`
+- `BH-Language-AI/bs-decision-bh2-mixv10-v01` — 4 files, 3.5 MB; sha `969f8692`
+- `BH-Language-AI/bs-decision-bh2-mixv2-v01` — 4 files, 2.4 MB; sha `f665d3d5`
+- `BH-Language-AI/bs-decision-bh2-mixv3-v01` — 4 files, 2.4 MB; sha `aad95b81`
+- `BH-Language-AI/bs-decision-bh2-mixv4-v01` — 4 files, 2.2 MB; sha `09ab154d`
+- `BH-Language-AI/bs-decision-bh2-mixv5-v01` — 4 files, 1.5 MB; sha `529a4e66`
+- `BH-Language-AI/bs-decision-bh2-mixv6-v01` — 4 files, 1.8 MB; sha `6178547c`
+- `BH-Language-AI/bs-decision-bh2-mixv7-v01` — 4 files, 2.2 MB; sha `6ea19ea8`
+- `BH-Language-AI/bs-decision-bh2-mixv8-v01` — 4 files, 3.3 MB; sha `2b1e51a3`
+- `BH-Language-AI/bs-decision-bh2-mixv9-v01` — 4 files, 3.5 MB; sha `0bc64b65`
+- `BH-Language-AI/bs-decision-external-v01` — 8 files, 44.0 MB; sha `3b419b20`
+- `BH-Language-AI/bs-decision-external-v02` — 5 files, 31.7 MB; sha `7cec6552`
+- `BH-Language-AI/bs-decision-heldout-v01` — 3 files, 0.0 MB; sha `f6ff0e6b`
+- `BH-Language-AI/bs-decision-human-v01` — 4 files, 0.2 MB; sha `825f6555`
+- `BH-Language-AI/bs-decision-human-v02` — 7 files, 0.1 MB; sha `ebd6f69c`
+- `BH-Language-AI/bs-decision-human-v03` — 7 files, 0.1 MB; sha `3ccd0728`
+- `BH-Language-AI/bs-decision-human-v04` — 8 files, 0.1 MB; sha `3fba51f8`
+- `BH-Language-AI/bs-decision-human-v05` — 9 files, 0.1 MB; sha `8f2af1a1`
+- `BH-Language-AI/bs-decision-train-v01` — 12 files, 2.7 MB; sha `929d4e3c`
+- `BH-Language-AI/bs-doc-ocr-v01` — 9 files, 2.6 MB; sha `7d84372d`
+- `BH-Language-AI/bs-lang-core-v01` — 7 files, 415.0 MB; sha `deb52959`
+- `BH-Language-AI/bs-lang-instructions-v01` — 3 files, 0.8 MB; sha `dbe3268a`
+- `BH-Language-AI/bs-lang-mt-enbs-v01` — 5 files, 186.4 MB; sha `d379c75c`
+- `BH-Language-AI/bs-llm-2b-mix-v01` — 6 files, 694.7 MB; sha `8a6825a0`
+- `BH-Language-AI/bs-vision-bhas-bulk-v01` — 151 files, 0.6 MB; sha `0808089b`
+- `BH-Language-AI/bs-vision-bhas-train-v01` — 12 files, 0.0 MB; sha `851dd4f5`
+- `BH-Language-AI/bs-vision-fzs-train-v01` — 27 files, 0.0 MB; sha `b4a42170`
+- `BH-Language-AI/bs-vision-ocr-heldout-v01` — 82 files, 0.1 MB; sha `48fc5784`
+- `BH-Language-AI/bs-vision-plotqa-bs-v01` — 1503 files, 1.0 MB; sha `f1aa136e`
+- `BH-Language-AI/bs-vision-train-v01` — 304 files, 0.1 MB; sha `6919ae52`
+- `BH-Language-AI/bs-vision-train-v02` — 1204 files, 0.6 MB; sha `0be6f562`
+- `BH-Language-AI/bs-vision-train-v03` — 1204 files, 0.6 MB; sha `84bdbfb1`
+- `BH-Language-AI/cua-bench-2026-11` — 6 files, 0.0 MB; sha `853439b5`
+- `BH-Language-AI/evidencegate-bench-v1` — 5 files, 56.2 MB; sha `f3d1970f`
+- `BH-Language-AI/evidencegate-bench-v2` — 4 files, 62.9 MB; sha `b1c6ba36`
+- `BH-Language-AI/evidencegate-bench-v3` — 4 files, 73.0 MB; sha `233379ab`
+- `BH-Language-AI/gama-bhs-knowledge-qa-5k` — 3 files, 14.3 MB; sha `1f2ce03a`
+- `BH-Language-AI/gama-bhs-knowledge-qa-96k` — 3 files, 274.3 MB; sha `d4da2a92`
+- `BH-Language-AI/gama-bhs-smoltalk-test-adapted` — 5 files, 3.7 MB; sha `131878bf`
+- `BH-Language-AI/gama-det-tool-sft` — 5 files, 2.1 MB; sha `1552d5b5`
+- `BH-Language-AI/gama-det-tool-sft-v2` — 4 files, 16.1 MB; sha `02157216`
+- `BH-Language-AI/gama-det-tool-sft-v3` — 6 files, 38.5 MB; sha `a90a6d11`
+- `BH-Language-AI/gama-mujo-native-v3` — 3 files, 6.0 MB; sha `cede2ccf`
+- `BH-Language-AI/gama-mujo-native-v4` — 3 files, 3.0 MB; sha `318b8709`
+- `BH-Language-AI/gama-mujo-native-v5` — 3 files, 3.1 MB; sha `9766e66c`
+- `BH-Language-AI/gama-text-jepa-retrieval-eval` — 14 files, 78.4 MB; sha `be2fdd3c`
+- `BH-Language-AI/gama-universal-harness-sft` — 4 files, 21.5 MB; sha `366adca8`
+- `BH-Language-AI/gama-verifiable-agent-assurance` — 343 files, 1.4 MB; sha `6a48d6ef`
+- `BH-Language-AI/guirefusal-bench-v1` — 4 files, 6.6 MB; sha `305d5e83`
+- `BH-Language-AI/harnessbench-v1` — 233 files, 4.6 MB; sha `33e93018`
+- `BH-Language-AI/sspro-gama-meta-v10-heldout` — 5 files, 0.3 MB; sha `81d9ae44`
