@@ -109,6 +109,13 @@ Published adapter: [`BH-Language-AI/bh-agentmujo-1-9b-lora-v5`](https://huggingf
 
 v0.5 fixes: multi_step 0.400→**0.857**, confirmation 0.800→**1.000**, tool_selection 0.867→**0.967**; v0.6 every category 1.000. Caveat: internal 48/49-case benchmarks; 95 targeted rows address failure modes observed on validation runs but benchmark prompts were not copied.
 
+
+## GAMA-2.4B Tools det10 — paraphrase-robust 12 deterministic tools (90.3% clean eval)
+
+Published: [`BH-Language-AI/gama-2p4b-tools-det10`](https://huggingface.co/BH-Language-AI/gama-2p4b-tools-det10) (commit `1f483c82`) + data [`BH-Language-AI/gama-det-tool-sft-v3`](https://huggingface.co/datasets/BH-Language-AI/gama-det-tool-sft-v3) (commit `a90a6d11`, 28,400 rows + 300-task clean eval, 0 overlap).
+
+Clean paraphrase eval v2 (300 tasks, 25/tool, oracle 300/300, held-out paraphrases): **det10 271/300 = 90.3 % exact (valid 279)**; soup det8+det9 253 (84.3 %); det9 238 (79.3 %); det7 235 (78.3 %); det5b 225 (75.0 %); det6 222; det8 211; det4 63/300 (21.0 %; old templated 200-task 185/200 = 92.5 %). Per tool det10: date_diff 25/25, iban 25/25, date_add 24, diacr 24, eur_bam 24, time_add 24, dow 23, json_check 22, word_count 22, pdv17 21, percent 21, convert 16. Recipe: init det9, packed FSDP bf16 trainer, 2200 steps, LR 3e-6, 28,400 rows (Aitta Apertus-8B paraphrase templates + local deterministic oracle filler; pdv suffix template ×3000 fixed the 0/13 failure).
+
 ## Honest caveats
 
 - All numbers are on our **internal** benchmarks (held-out 360 rubric; 200-task deterministic benchmark; 17,994-record retrieval test), not third-party leaderboards.
