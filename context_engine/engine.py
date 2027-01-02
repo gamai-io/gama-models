@@ -33,6 +33,12 @@ def norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def faq_norm(s: str) -> str:
+    s = norm(s)
+    s = s.replace("(", " ").replace(")", " ").replace("[", " ").replace("]", " ")
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def _strip_punct(s: str) -> str:
     return s.strip(".,!?;:„“\"'()[]{}<>")
 
@@ -190,15 +196,15 @@ class ContextEngine:
         self.docs += [f["entity"] + " " + f["gold"] for f in fact_rows]
         self.doc_source = [f"card:{i}" for i in self.ids] + [f"fact70:{i}" for i in range(len(fact_rows))]
 
-        # FAQ / gazetteer maps: normalized entity -> doc index
+        # FAQ / gazetteer maps: parenthetical-normalized entity -> doc index
         self.faq_map = {}
         for i, c in enumerate(cards):
-            k = norm(c["entity"])
+            k = faq_norm(c["entity"])
             if k and (k not in self.faq_map or len(c["entity"]) < len(cards[self.faq_map[k]]["entity"])):
                 self.faq_map[k] = i
         self.faq_fact_map = {}
         for i, f in enumerate(fact_rows):
-            k = norm(f["entity"])
+            k = faq_norm(f["entity"])
             if k:
                 self.faq_fact_map[k] = self.fact_offset + i
         self.faq_keys = set(self.faq_map) | set(self.faq_fact_map)
@@ -229,29 +235,29 @@ class ContextEngine:
     def build_dense_index(self, batch_size=256):
         t0 = time.time()
         tl = tokenize_to_tensor(self.tok, self.docs, self.lead_max_len, pad_id=self.pad, bos_id=self.bos)
-        self.doc_emb = encode_tensor(self.enc, tl, self.device, batch_size, self.lead_max_len)
+        self.doc_emb = encode_tensor(self.enc, tl, self.device, batch_size, self.lead_max_len).to(self.device)
         self.doc_emb_sec = time.time() - t0
         return self.doc_emb
 
     def encode_queries(self, texts, batch_size=256):
         tq = tokenize_to_tensor(self.tok, texts, self.q_max_len, pad_id=self.pad, bos_id=self.bos)
-        return encode_tensor(self.enc, tq, self.device, batch_size, self.q_max_len)
+        return encode_tensor(self.enc, tq, self.device, batch_size, self.q_max_len).to(self.device)
 
     # ---------------- FAQ / gazetteer ----------------
     def faq_lookup(self, question, prefer_fact=False):
-        words = norm(question).split()
+        words = faq_norm(question).split()
         nw = len(words)
-        best = None  # (end_idx, length, key)
+        best = None  # (L, len(cand), end_idx, cand)
         for L in range(min(self.faq_maxlen, nw), 0, -1):
             for i in range(0, nw - L + 1):
                 cand = _strip_punct(" ".join(words[i:i + L]))
                 if len(cand) >= 2 and cand in self.faq_keys:
-                    end = i + L
-                    if best is None or end > best[0] or (end == best[0] and L > best[1]):
-                        best = (end, L, cand)
+                    sk = (L, len(cand), -i)
+                    if best is None or sk > best[:3]:
+                        best = (L, len(cand), -i, cand)
         if not best:
             return None
-        key = best[2]
+        key = best[3]
         if prefer_fact and key in self.faq_fact_map:
             idx = self.faq_fact_map[key]
         elif key in self.faq_fact_map:
@@ -292,13 +298,13 @@ class ContextEngine:
             scored = [(d, s, rb, rm, s / top if top > 0 else 0.0) for d, s, rb, rm in scored]
         return scored[:top_k], conf if scored else 0.0
 
-    def retrieve(self, question, history=(), system="", use_cache=True, prefer_fact_for_faq=True,
+    def retrieve(self, question, history=(), system="", use_cache=True, use_faq=True, prefer_fact_for_faq=True,
                  build_context=True):
         """Full pipeline. Returns result dict with track, evidence, context, latency_ms."""
         t0 = time.perf_counter()
         out = {"query": question, "track": None, "latency_ms": {}}
         # 1. FAQ / gazetteer exact
-        faq = self.faq_lookup(question)
+        faq = self.faq_lookup(question) if use_faq else None
         if faq:
             out["track"] = "faq"
             out["faq"] = faq

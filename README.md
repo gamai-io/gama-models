@@ -146,3 +146,22 @@ Hybrid latency on T4: heldout p50 29.1 ms / p95 172.8 ms. Dense wins on unseen e
 ## GAMA-All Context Engine P1
 
 Track order: FAQ/gazetteer exact lookup → verified SQLite answer cache (vCache-style policy: verified only, confidence threshold, TTL, source invalidation) → hybrid BM25 + text-JEPA RRF → deterministic **1024-token** context builder (system 48 + history 64 + question 48 + 3×224 evidence + 140 reserve). Code: [`context_engine/`](context_engine/) (`engine.py`, `bench_context_engine.py`).
+
+## GAMA Context Engine P1 — measured bench (Kaggle T4, 97,523 docs, 200-query bench)
+
+Track order: FAQ/gazetteer exact lookup (parenthesis-normalized, score = token count / chars / earlier) -> verified SQLite cache (only verified, conf >= 0.8, TTL, source invalidation) -> hybrid BM25 + text-JEPA RRF (k=60, 0.5/0.5) -> deterministic 1024-token context builder (system 48 + history 64 + question 48 + 3x224 evidence + 140 reserve).
+
+| Split | n | FAQ hit@1 | RRF hit@1 | FAQ-first pipeline hit@1 | FAQ-or-RRF union hit@1 |
+|---|---:|---:|---:|---:|---:|
+| heldout_open | 438 | 0.959 | 0.9612 | 0.959 | 1.000 |
+| cross_open | 200 | 0.990 | 0.9550 | 0.990 | 1.000 |
+| fact70_open | 70 | 1.000 | 0.9714 | 1.000 | 1.000 |
+
+200-query mixed bench (110 heldout + 45 cross + 45 fact70):
+- FAQ-first full pipeline: hit@1 **0.960**, latency **p50 1.00 ms / p95 1.48 ms**, context tokens mean 166.5 (max 276)
+- Hybrid-only cold (FAQ disabled): hit@1 **0.930**, latency **p50 21.2 ms / p95 152.1 ms** (context build p50 2.2 ms), 3 chunks, context tokens mean 371.4 max 561
+- Verified cache warm path (FAQ disabled): 70/200 queries cached (RRF conf >= 0.85); cache hit path **p50 0.97 ms / p95 1.23 ms**; direct cache.get **p50 0.014 ms / p95 0.029 ms**
+- All contexts within 1024-token budget (max 561); cache policy checks 5/5 (reject unverified, reject low-conf, accept verified, invalidate source, TTL expiry).
+- Engine build cost (T4): BM25 11.0 s; dense index (97,523 docs) 133.2 s.
+
+Files: `engine.py`, `bench_context_engine.py`, `context_engine_bench_final.json`. Caveat: small internal benchmark; single seed; FAQ/union numbers are measured on our BHS card corpus.
